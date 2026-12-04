@@ -207,9 +207,9 @@
             <button class="view-btn">Bootstrap</button>
           </div>
           <div class="btns3">
-               <button id="MemoryGame" class="github-btn">
+               <button id="memoryGame" class="github-btn">
               <i class="bi bi-github" style="margin-right: 10px;"></i>GitHub </button>
-              <button id="MemoryGameDemo" class="live-btn" >
+              <button id="memoryGameDemo" class="live-btn" >
               <i class="bi bi-box-arrow-up-right" style="margin-right: 10px;"></i>Live Demo </button>
           </div>
         </div>
@@ -369,9 +369,9 @@
         </div>
 
         <div class="item1">
-          <img class="item-img1" src="./images/Tindog.png" alt="Tindog_image"height="200" width="250">
-          <p class="title">Tin Dog</p>
-          <p class="description">This platform connect buyers and sellers to buys dogs</p>
+          <img class="item-img1" src="./images/memoryGame_img.png" alt="Memory_Challenge_Game"height="200" width="250">
+          <p class="title">Memory Challenge Game</p>
+          <p class="description">A fun and engaging memory matching game for all ages.</p>
           <div class="btns2">
             <button class="view-btn">HTML</button>
             <button class="view-btn">CSS</button>
@@ -379,17 +379,17 @@
             <button class="view-btn">Bootstrap</button>
           </div>
           <div class="btns3">
-               <button id="tinDog" class="github-btn">
+               <button id="memoryGame" class="github-btn">
               <i class="bi bi-github" style="margin-right: 10px;"></i>GitHub </button>
-              <button id="tinDogDemo" class="live-btn" >
+              <button id="memoryGameDemo" class="live-btn" >
               <i class="bi bi-box-arrow-up-right" style="margin-right: 10px;"></i>Live Demo </button>
           </div>
         </div>
 
         <div class="item2">
-          <img class="item-img1" src="./images/movingApp.png" alt="Moving_App"height="200" width="250">
-          <p class="title">Moving App</p>
-          <p class="description">This platform helps users find and book moving services.</p>
+          <img class="item-img1" src="./images/DiceImg.png" alt="Dice_Roll_Game"height="200" width="250">
+          <p class="title">Dice Roll Game</p>
+          <p class="description">A simple and entertaining dice rolling game for all ages.</p>
           <div class="btns2">
             <button class="view-btn">HTML</button>
             <button class="view-btn">CSS</button>
@@ -397,17 +397,17 @@
             <button class="view-btn">Bootstrap</button>
           </div>
           <div class="btns3">
-               <button id="move" class="github-btn">
+               <button id="diceGame" class="github-btn">
               <i class="bi bi-github" style="margin-right: 10px;"></i>GitHub </button>
-              <button id="moveDemo" class="live-btn" >
+              <button id="diceGameDemo" class="live-btn" >
               <i class="bi bi-box-arrow-up-right" style="margin-right: 10px;"></i>Live Demo </button>
           </div>
         </div>
 
         <div class="item2">
-          <img class="item-img1" src="./images/pricelist_img.png" alt="Tindog_image"height="200" width="250">
-          <p class="title">Price List</p>
-          <p class="description">A responsive price list application designed for easy price management.</p>
+          <img class="item-img1" src="./images/DrumKit_img.png" alt="Drum_Kit_image"height="200" width="250">
+          <p class="title">Drum Kit</p>
+          <p class="description">A fun and interactive drum kit application for all ages.</p>
           <div class="btns2">
             <button class="view-btn">HTML</button>
             <button class="view-btn">CSS</button>
@@ -415,9 +415,9 @@
             
           </div>
           <div class="btns3">
-               <button id="price" class="github-btn">
+               <button id="drumKit" class="github-btn">
               <i class="bi bi-github" style="margin-right: 10px;"></i>GitHub </button>
-              <button id="priceDemo" class="live-btn" >
+              <button id="drumKitDemo" class="live-btn" >
               <i class="bi bi-box-arrow-up-right" style="margin-right: 10px;"></i>Live Demo </button>
           </div>
         </div>  
@@ -805,7 +805,7 @@ filterButtons.forEach(function(button, index) {
         document.querySelector(".item_listsGrid").style.display = "none";
 
         // Show the selected project list
-        document.querySelector(".item_lists" + (index + 1)).style.display = "flex";
+        document.querySelector(".item_lists" + (index + 1)).style.display = "";
 
         // Show Load More only when All Projects is selected
         if (buttonsIsAllProjects(button)) {
@@ -832,71 +832,41 @@ function buttonsIsAllProjects(button) {
 
 
 
-  // TinDog GitHub button
-document.querySelectorAll("#tinDog").forEach(function(button) {
-    button.addEventListener("click", function() {
-        window.open("https://github.com/Aanu246/DogWebsiteWithBootstrap");
-    });
+ 
+const projectLinks = {
+    tinDog: "https://github.com/Aanu246/DogWebsiteWithBootstrap",
+    tinDogDemo: "https://aanu246.github.io/DogWebsiteWithBootstrap/",
+
+    move: "https://github.com/Aanu246/Moving_Services",
+    moveDemo: "https://aanu246.github.io/Moving_Services/",
+
+    price: "https://github.com/Aanu246/pricing_table_GridStyle",
+    priceDemo: "https://aanu246.github.io/pricing_table_GridStyle/",
+
+    memoryGame: "https://github.com/Aanu246/Memory_challenge_game",
+    memoryGameDemo: "https://aanu246.github.io/Memory_challenge_game/",
+
+    diceGame: "https://github.com/Aanu246/Dice_challenge_Game",
+    diceGameDemo: "https://aanu246.github.io/Dice_challenge_Game/",
+
+    drumKit: "https://github.com/Aanu246/DrumKit",
+    drumKitDemo: "https://aanu246.github.io/DrumKit/"
+};
+
+// One event listener handles all project buttons,
+// including duplicated IDs in different project containers.
+document.addEventListener("click", function(event) {
+    const button = event.target.closest("button[id]");
+
+    if (!button) return;
+
+    const url = projectLinks[button.id];
+
+    if (url) {
+        window.open(url, "_blank", "noopener");
+    }
 });
 
-// TinDog Live Demo button
-document.querySelectorAll("#tinDogDemo").forEach(function(button) {
-    button.addEventListener("click", function() {
-        window.open("https://aanu246.github.io/DogWebsiteWithBootstrap/", "_blank");
-    });
-});
-
-//For moving app button
-    document.querySelectorAll("#move").forEach(function(button) {
-    button.addEventListener("click", function() {
-        window.open("https://github.com/Aanu246/Moving_Services", "_blank");
-    });
-});
-
-document.querySelectorAll("#moveDemo").forEach(function(button) {
-    button.addEventListener("click", function() {
-        window.open("https://aanu246.github.io/Moving_Services/", "_blank");
-    });
-}); 
-
-//For price list button
-document.querySelectorAll("#price").forEach(function(button) {
- button.addEventListener("click", function() {
-      window.open("https://github.com/Aanu246/pricing_table_GridStyle", "_blank");
-  });
-});
-
-document.querySelectorAll("#priceDemo").forEach(function(button) {
-    button.addEventListener("click", function() {
-        window.open("https://aanu246.github.io/pricing_table_GridStyle/", "_blank");
-    });
-});
-
-//For memory challenge game button
-document.querySelector("#MemoryGame").addEventListener("click", function() {
-    
-    window.open("https://github.com/Aanu246/Memory_challenge_game", "_blank");
-});
-
-document.querySelector("#MemoryGameDemo").addEventListener("click", function() {
-    window.open("https://aanu246.github.io/Memory_challenge_game/", "_blank");
-});
-//For dice game button
-document.querySelector("#diceGame").addEventListener("click", function() {
-    window.open("https://github.com/Aanu246/Dice_challenge_Game", "_blank");
-});
-
-document.querySelector("#diceGameDemo").addEventListener("click", function() {
-    window.open("https://aanu246.github.io/Dice_challenge_Game/", "_blank");
-});
-//For drum kit button
-document.querySelector("#drumKit").addEventListener("click", function() {
-    window.open("https://github.com/Aanu246/DrumKit", "_blank");
-});
-
-document.querySelector("#drumKitDemo").addEventListener("click", function() {
-    window.open("https://aanu246.github.io/DrumKit/", "_blank");
-});
 
 
 //for load_projects button
@@ -906,7 +876,7 @@ document.querySelector("#drumKitDemo").addEventListener("click", function() {
     //const features = document.querySelector("#features");
     //features.setAttribute("id", "features_for_load");
 
-    //from id to class
+    //from id to class  
     const features = document.querySelector("#features");
     features.removeAttribute("id");
     features.classList.add("features_for_load");
