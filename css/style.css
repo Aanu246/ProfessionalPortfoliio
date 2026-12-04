@@ -1005,7 +1005,7 @@ textarea {
     /* Load More project grid */
     .item_listsGrid {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: 1fr;
         justify-items: center;
         gap: 20px;
         width: 100%;
