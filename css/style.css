@@ -981,8 +981,7 @@ textarea {
     }
 
     .search-box {
-        width: 100%;
-        max-width: 350px;
+       display:none;
     }
 
     /* Filtered project containers */
